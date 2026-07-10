@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="M-ROAD — Atelier artisanal de detailing et de préservation automobile.">
+  <title>M-ROAD Detailing — Atelier de préservation automobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/typography.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/animations.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+
+  <!-- =================================================================
+       LOADER — sceau M·R sur les volets de l'atelier ; à la fin du
+       chargement, les deux volets s'ouvrent et révèlent la page.
+  ================================================================== -->
+  <div class="loader" role="status" aria-label="Chargement de l'atelier M-ROAD">
+    <!-- Le sceau est dupliqué dans chaque volet et clippé à la jointure :
+         à l'ouverture, chaque moitié part avec son volet. -->
+    <div class="loader__half loader__half--left" aria-hidden="true">
+      <span class="loader__emblem">
+        <svg class="loader__ring" viewBox="0 0 100 100" fill="none">
+          <circle class="loader__ring-outer" cx="50" cy="50" r="48.5" pathLength="100" stroke="currentColor" stroke-width="1"/>
+          <circle class="loader__ring-inner" cx="50" cy="50" r="44" pathLength="100" stroke="currentColor" stroke-width="0.5"/>
+        </svg>
+        <span class="loader__monogram">
+          <span class="loader__letter loader__letter--m">M</span>
+          <span class="loader__dot">·</span>
+          <span class="loader__letter loader__letter--r">R</span>
+        </span>
+      </span>
+    </div>
+    <div class="loader__half loader__half--right" aria-hidden="true">
+      <span class="loader__emblem">
+        <svg class="loader__ring" viewBox="0 0 100 100" fill="none">
+          <circle class="loader__ring-outer" cx="50" cy="50" r="48.5" pathLength="100" stroke="currentColor" stroke-width="1"/>
+          <circle class="loader__ring-inner" cx="50" cy="50" r="44" pathLength="100" stroke="currentColor" stroke-width="0.5"/>
+        </svg>
+        <span class="loader__monogram">
+          <span class="loader__letter loader__letter--m">M</span>
+          <span class="loader__dot">·</span>
+          <span class="loader__letter loader__letter--r">R</span>
+        </span>
+      </span>
+    </div>
+    <div class="loader__content" aria-hidden="true">
+      <span class="loader__line"><span class="loader__line-fill"></span></span>
+      <span class="loader__label">Atelier de préservation automobile</span>
+    </div>
+  </div>
+  <noscript><style>.loader { display: none; }</style></noscript>
+
+  <!-- =================================================================
+       NAVIGATION — barre sobre + overlay plein écran glissant du haut
+  ================================================================== -->
+  <header class="site-header">
+    <a class="site-header__brand" href="#app">
+      <span class="site-header__brand-name">M-ROAD</span>
+      <span class="site-header__brand-sub">Atelier · Detailing</span>
+    </a>
+    <span class="site-header__mark" aria-hidden="true"></span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-overlay" aria-label="Ouvrir le menu">
+      <span class="nav-toggle__box" aria-hidden="true">
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+      </span>
+      <span class="nav-toggle__text" aria-hidden="true">Menu</span>
+    </button>
+  </header>
+
+  <div class="nav-overlay" id="nav-overlay">
+    <div class="nav-overlay__frame" aria-hidden="true"></div>
+    <nav class="nav-overlay__inner" aria-label="Navigation principale">
+      <p class="nav-overlay__brand" data-nav-item>M-ROAD</p>
+      <span class="nav-overlay__rule" data-nav-item aria-hidden="true"></span>
+      <ol class="nav-overlay__links">
+        <li data-nav-item><a href="#app"><span class="nav-overlay__index" aria-hidden="true">01</span>Accueil</a></li>
+        <li data-nav-item><a href="#hero-histoire"><span class="nav-overlay__index" aria-hidden="true">02</span>Notre histoire</a></li>
+        <li data-nav-item><a href="#hero-atelier"><span class="nav-overlay__index" aria-hidden="true">03</span>Prestations</a></li>
+        <li data-nav-item><a href="#realisations"><span class="nav-overlay__index" aria-hidden="true">04</span>Réalisations</a></li>
+        <li data-nav-item><a href="#prendre-rendez-vous"><span class="nav-overlay__index" aria-hidden="true">05</span>Contact</a></li>
+      </ol>
+      <div class="nav-overlay__cta" data-nav-item>
+        <a class="hero-cta hero-cta--primary" href="#prendre-rendez-vous">Prendre rendez-vous</a>
+      </div>
+      <div class="nav-overlay__footer">
+        <address class="nav-overlay__contact" data-nav-item>
+          <p class="nav-overlay__contact-title">Atelier M-ROAD</p>
+          <p class="nav-overlay__contact-line">12 rue de l'Atelier — 00000 Ville</p>
+          <p class="nav-overlay__contact-line">
+            <a href="tel:+33600000000">06 00 00 00 00</a>
+            <span aria-hidden="true">·</span>
+            <a href="mailto:contact@m-road.fr">contact@m-road.fr</a>
+          </p>
+          <p class="nav-overlay__contact-hours">Lun — Sam · 9h à 18h</p>
+        </address>
+        <ul class="nav-overlay__socials" data-nav-item>
+          <li>
+            <a href="https://instagram.com" target="_blank" rel="noopener">
+              <span class="nav-overlay__social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="4"/><circle cx="12" cy="12" r="3.4"/><path d="M16.4 7.6h.01"/></svg>
+              </span>
+              <span class="nav-overlay__social-name">Instagram</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://facebook.com" target="_blank" rel="noopener">
+              <span class="nav-overlay__social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M15.5 5h-1.6a3.4 3.4 0 0 0-3.4 3.4V11H8.5v3h2v6h3v-6h2.2l.5-3h-2.7V8.7a.9.9 0 0 1 .9-.9h1.1z"/></svg>
+              </span>
+              <span class="nav-overlay__social-name">Facebook</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://tiktok.com" target="_blank" rel="noopener">
+              <span class="nav-overlay__social-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M14.3 4.5v9.6a3.8 3.8 0 1 1-3.3-3.8"/><path d="M14.3 6c.9 1.8 2.4 3 4.3 3.2"/></svg>
+              </span>
+              <span class="nav-overlay__social-name">TikTok</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <main id="app">
+
+    <!-- =================================================================
+         PINNED HERO — trois scènes qui se succèdent pendant le scroll :
+         01. Entrée dans l'univers (vidéo d'atelier)
+         02. Notre approche (sur les panneaux fermés)
+         03. L'atelier vivant (révélé par la réouverture des panneaux)
+    ================================================================== -->
+    <section class="hero-story" aria-label="Introduction à l'atelier M-ROAD">
+      <div class="hero-story__sticky">
+
+        <!-- Scène 3 : les prestations, présentées comme des plaques
+             d'atelier sur un fond vintage travaillé -->
+        <div class="hero-scene hero-scene--workshop" id="hero-atelier">
+          <div class="hero-workshop-bg" aria-hidden="true"></div>
+          <div class="hero-overlay hero-overlay--workshop" aria-hidden="true"></div>
+          <div class="hero-workshop-decor" aria-hidden="true">
+            <span class="hero-workshop-decor__brand">M-ROAD</span>
+          </div>
+          <div class="hero-content hero-content--workshop">
+            <div class="container hero-services">
+              <div class="hero-services__head">
+                <span class="hero-workshop-line" aria-hidden="true" data-hero-workshop></span>
+                <p class="hero-kicker" data-hero-workshop>Nos prestations</p>
+                <h2 class="hero-services__title" data-hero-workshop>Le geste <span class="hero-title__accent">juste</span>,<br>pour chaque véhicule.</h2>
+              </div>
+              <div class="hero-services__grid">
+                <button type="button" class="hero-service-card" data-hero-workshop>
+                  <span class="hero-service-card__index">N° 01</span>
+                  <span class="hero-service-card__name">Lavage &amp; entretien</span>
+                  <span class="hero-service-card__desc">Un nettoyage méthodique, sans agresser la matière.</span>
+                  <span class="hero-service-card__more">Détails</span>
+                </button>
+                <button type="button" class="hero-service-card" data-hero-workshop>
+                  <span class="hero-service-card__index">N° 02</span>
+                  <span class="hero-service-card__name">Polissage &amp; correction</span>
+                  <span class="hero-service-card__desc">Raviver la peinture, sans jamais l'user.</span>
+                  <span class="hero-service-card__more">Détails</span>
+                </button>
+                <button type="button" class="hero-service-card" data-hero-workshop>
+                  <span class="hero-service-card__index">N° 03</span>
+                  <span class="hero-service-card__name">Protection &amp; cires</span>
+                  <span class="hero-service-card__desc">Préserver la matière dans la durée.</span>
+                  <span class="hero-service-card__more">Détails</span>
+                </button>
+                <button type="button" class="hero-service-card" data-hero-workshop>
+                  <span class="hero-service-card__index">N° 04</span>
+                  <span class="hero-service-card__name">Intérieur &amp; cuir</span>
+                  <span class="hero-service-card__desc">Nourrir, réparer, faire durer.</span>
+                  <span class="hero-service-card__more">Détails</span>
+                </button>
+              </div>
+              <div class="hero-services__cta" data-hero-workshop>
+                <a class="hero-cta hero-cta--primary" href="#prendre-rendez-vous">Prendre rendez-vous</a>
+              </div>
+            </div>
+          </div>
+          <p class="hero-workshop-caption" data-hero-workshop>Atelier M-ROAD — lumière d'après-midi</p>
+        </div>
+
+        <!-- Scène 1 : vidéo plein écran et entrée dans l'univers -->
+        <div class="hero-scene hero-scene--intro is-active">
+          <div class="hero-media" aria-hidden="true">
+            <div class="hero-media__fallback"></div>
+            <video class="hero-video"
+                   autoplay muted loop playsinline
+                   preload="metadata"
+                   poster="./assets/images/workshop/m-road-workshop-intro-poster.jpg">
+              <source src="./assets/videos/home_wash.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+          </div>
+          <div class="hero-content hero-content--intro">
+            <div class="hero-intro-frame" aria-hidden="true" data-hero-intro-secondary>
+              <span class="hero-intro-frame__reference">Pièce n° 01 · Série M-R</span>
+              <span class="hero-intro-frame__legend">Soins · Matières · Mémoire</span>
+              <span class="hero-intro-seal">
+                <span class="hero-intro-seal__monogram">M<span>·</span>R</span>
+                <span class="hero-intro-seal__copy">Geste juste<br>Travail patient</span>
+              </span>
+            </div>
+            <div class="hero-intro-band">
+              <span class="hero-intro-band__rivet hero-intro-band__rivet--top" aria-hidden="true"></span>
+              <span class="hero-intro-band__rivet hero-intro-band__rivet--bottom" aria-hidden="true"></span>
+              <div class="container">
+                <div class="hero-intro-plaque">
+                  <p class="hero-kicker hero-intro-plaque__kicker">Atelier de préservation automobile</p>
+                  <h1 class="hero-title">La matière garde<br>la <span class="hero-title__accent">mémoire</span>.</h1>
+                  <span class="hero-intro-plaque__rule" aria-hidden="true"></span>
+                  <div class="hero-cta-group">
+                    <a class="hero-cta hero-cta--primary" href="#prendre-rendez-vous" data-hero-intro-secondary>Prendre rendez-vous</a>
+                    <a class="hero-cta hero-cta--secondary" href="#hero-histoire" data-hero-intro-secondary data-hero-scroll="manifesto">Découvrir notre histoire</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panneaux de transition : ils ferment la scène 1
+             puis forment le fond de la scène 2 -->
+        <div class="hero-shutters" aria-hidden="true">
+          <div class="hero-shutter hero-shutter--first">
+            <span class="hero-shutter__mark">M-R · Panneau 01</span>
+          </div>
+          <div class="hero-shutter hero-shutter--second">
+            <span class="hero-shutter__mark">Panneau 02 · Atelier</span>
+          </div>
+        </div>
+
+        <!-- Scène 2 : l'histoire — héritage et transmission, racontée par
+             des photographies anciennes collées sur la matière des panneaux -->
+        <div class="hero-scene hero-scene--manifesto" id="hero-histoire">
+          <div class="hero-content hero-content--manifesto">
+            <div class="container hero-heritage">
+              <div class="hero-heritage__head">
+                <p class="hero-heritage__number" data-hero-manifesto data-hero-exit="left">02 — Notre histoire</p>
+                <h2 class="hero-heritage__title" data-hero-manifesto data-hero-exit="right">Un <span class="hero-title__accent">héritage</span><br>qui se transmet.</h2>
+                <div class="hero-heritage__rule" data-hero-manifesto data-hero-exit="left" aria-hidden="true"></div>
+                <p class="hero-heritage__text" data-hero-manifesto data-hero-exit="right">L'atelier s'est construit de main en main. Les gestes, les outils et la patience s'y transmettent comme on confie une histoire.</p>
+              </div>
+              <div class="hero-heritage__cards hero-heritage__cards--left">
+                <figure class="hero-photo-card" data-hero-manifesto data-hero-exit="left">
+                  <span class="hero-photo-card__tape" aria-hidden="true"></span>
+                  <div class="hero-photo-card__image hero-photo-card__image--1" aria-hidden="true"></div>
+                  <figcaption class="hero-photo-card__caption">
+                    <span class="hero-photo-card__label">L'établi des débuts</span>
+                    <span class="hero-photo-card__ref">Arch. M-R · 01</span>
+                  </figcaption>
+                </figure>
+                <figure class="hero-photo-card" data-hero-manifesto data-hero-exit="left">
+                  <span class="hero-photo-card__tape" aria-hidden="true"></span>
+                  <div class="hero-photo-card__image hero-photo-card__image--2" aria-hidden="true"></div>
+                  <figcaption class="hero-photo-card__caption">
+                    <span class="hero-photo-card__label">Le geste appris</span>
+                    <span class="hero-photo-card__ref">Arch. M-R · 02</span>
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="hero-heritage__cards hero-heritage__cards--right">
+                <figure class="hero-photo-card" data-hero-manifesto data-hero-exit="right">
+                  <span class="hero-photo-card__tape" aria-hidden="true"></span>
+                  <div class="hero-photo-card__image hero-photo-card__image--3" aria-hidden="true"></div>
+                  <figcaption class="hero-photo-card__caption">
+                    <span class="hero-photo-card__label">La matière d'abord</span>
+                    <span class="hero-photo-card__ref">Arch. M-R · 03</span>
+                  </figcaption>
+                </figure>
+                <figure class="hero-photo-card" data-hero-manifesto data-hero-exit="right">
+                  <span class="hero-photo-card__tape" aria-hidden="true"></span>
+                  <div class="hero-photo-card__image hero-photo-card__image--4" aria-hidden="true"></div>
+                  <figcaption class="hero-photo-card__caption">
+                    <span class="hero-photo-card__label">L'atelier, aujourd'hui</span>
+                    <span class="hero-photo-card__ref">Arch. M-R · 04</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grain documentaire commun -->
+        <div class="hero-grain" aria-hidden="true"></div>
+
+        <!-- Indicateur de progression, façon annotation technique -->
+        <div class="hero-scroll-indicator" aria-hidden="true">
+          <span class="hero-scroll-indicator__step">01</span>
+          <span class="hero-scroll-indicator__total">/ 03</span>
+          <span class="hero-scroll-indicator__track">
+            <span class="hero-scroll-indicator__fill"></span>
+          </span>
+          <span class="hero-scroll-indicator__word">Défiler</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================
+         AVANT / APRÈS — preuve de transformation, traitée comme une
+         fiche d'intervention d'atelier plutôt qu'une galerie commerciale.
+    ================================================================== -->
+    <section class="transformation-section" id="realisations" aria-labelledby="transformation-title">
+      <div class="transformation-section__texture" aria-hidden="true"></div>
+      <div class="transformation-section__drawing" aria-hidden="true">
+        <span class="transformation-section__arc transformation-section__arc--one"></span>
+        <span class="transformation-section__arc transformation-section__arc--two"></span>
+        <span class="transformation-section__axis"></span>
+        <span class="transformation-section__ghost">M-R / 01</span>
+      </div>
+
+      <div class="container transformation">
+        <header class="transformation__head fade-up">
+          <div class="transformation__heading">
+            <p class="transformation__eyebrow">
+              <span>Étude de matière</span>
+              <span>Pièce n° 01</span>
+            </p>
+            <h2 class="transformation__title" id="transformation-title">Ce que le temps marque,<br><span>le geste révèle.</span></h2>
+          </div>
+          <div class="transformation__intro">
+            <p>Pas de surface maquillée. Une correction mesurée, menée couche après couche pour retrouver la profondeur de la peinture sans effacer son histoire.</p>
+            <div class="transformation__reference" aria-label="Référence de l'intervention">
+              <span>Réf. M-R · 07/24</span>
+              <span>Correction &amp; protection</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="transformation__rule reveal-line" aria-hidden="true"></div>
+
+        <div class="transformation__composition">
+          <div class="transformation__visual fade-up">
+            <div class="transformation__frame">
+              <span class="transformation__rivet transformation__rivet--tl" aria-hidden="true"></span>
+              <span class="transformation__rivet transformation__rivet--tr" aria-hidden="true"></span>
+              <span class="transformation__rivet transformation__rivet--bl" aria-hidden="true"></span>
+              <span class="transformation__rivet transformation__rivet--br" aria-hidden="true"></span>
+
+              <div class="before-after" data-before-after style="--compare-position: 50%;">
+                <img class="before-after__image before-after__image--after"
+                     src="./assets/images/before-after/m-road-after.webp"
+                     alt="Coupé classique vert après correction et protection de la peinture">
+                <img class="before-after__image before-after__image--before"
+                     src="./assets/images/before-after/m-road-before.webp"
+                     alt="Le même coupé avant intervention, avec peinture terne et marquée">
+
+                <span class="before-after__wash" aria-hidden="true"></span>
+                <span class="before-after__label before-after__label--before">Avant <small>État initial</small></span>
+                <span class="before-after__label before-after__label--after">Après <small>Geste final</small></span>
+
+                <span class="before-after__divider" aria-hidden="true">
+                  <span class="before-after__handle">
+                    <svg viewBox="0 0 28 14" fill="none" aria-hidden="true">
+                      <path d="M10 2 4 7l6 5M18 2l6 5-6 5" stroke="currentColor" stroke-width="1.2"/>
+                    </svg>
+                  </span>
+                </span>
+
+                <input class="before-after__range"
+                       type="range"
+                       min="0"
+                       max="100"
+                       value="50"
+                       aria-label="Comparer l'état avant et après l'intervention"
+                       aria-valuetext="Comparaison équilibrée à 50 pour cent">
+              </div>
+            </div>
+
+            <div class="transformation__visual-footer" aria-hidden="true">
+              <span>Faire glisser pour comparer</span>
+              <span class="transformation__visual-scale"><i></i><i></i><i></i><i></i><i></i></span>
+              <span>Surface observée · lumière diffuse</span>
+            </div>
+          </div>
+
+          <aside class="transformation-sheet fade-up" aria-label="Fiche d'intervention">
+            <div class="transformation-sheet__top">
+              <span class="transformation-sheet__index">01</span>
+              <span class="transformation-sheet__stamp">Contrôle<br>atelier</span>
+            </div>
+            <p class="transformation-sheet__kicker">Fiche d'intervention</p>
+            <h3 class="transformation-sheet__title">Correction de peinture</h3>
+            <dl class="transformation-sheet__data">
+              <div>
+                <dt>Support</dt>
+                <dd>Peinture ancienne</dd>
+              </div>
+              <div>
+                <dt>État initial</dt>
+                <dd>Voile · micro-rayures</dd>
+              </div>
+              <div>
+                <dt>Intervention</dt>
+                <dd>Correction mesurée</dd>
+              </div>
+              <div>
+                <dt>Finition</dt>
+                <dd>Protection naturelle</dd>
+              </div>
+            </dl>
+            <p class="transformation-sheet__quote">« Retirer le défaut, jamais la mémoire. »</p>
+            <div class="transformation-sheet__signature" aria-hidden="true">
+              <span>M·R</span>
+              <small>Geste contrôlé</small>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="transformation__footer fade-up">
+          <ol class="transformation-method" aria-label="Les trois étapes de l'intervention">
+            <li><span>01</span><strong>Observer</strong><small>Lire la surface</small></li>
+            <li><span>02</span><strong>Corriger</strong><small>Intervenir juste</small></li>
+            <li><span>03</span><strong>Protéger</strong><small>Faire durer</small></li>
+          </ol>
+          <a class="hero-cta hero-cta--primary transformation__cta" href="#prendre-rendez-vous">Confier votre véhicule</a>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./js/utils.js"></script>
+  <script src="./js/loader.js"></script>
+  <script src="./js/animations.js"></script>
+  <script src="./js/scroll.js"></script>
+  <script src="./js/navigation.js"></script>
+  <script src="./js/before-after.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

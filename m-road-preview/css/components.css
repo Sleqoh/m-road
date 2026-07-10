@@ -1,0 +1,2096 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition:
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: rgba(140, 106, 77, 0.14);
+  color: var(--text-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: rgba(140, 106, 77, 0.22);
+  border-color: rgba(168, 135, 85, 0.6);
+}
+
+.btn-secondary {
+  background: rgba(232, 226, 216, 0.02);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: rgba(232, 226, 216, 0.05);
+  color: var(--text-primary);
+}
+
+.line {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(232, 226, 216, 0), var(--border-subtle), rgba(232, 226, 216, 0));
+}
+
+.divider {
+  width: 4rem;
+  height: 1px;
+  background-color: var(--accent-main);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.card,
+.texture-card {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(180deg, rgba(75, 55, 42, 0.12), rgba(13, 13, 13, 0.25)),
+    rgba(26, 26, 25, 0.88);
+  overflow: hidden;
+}
+
+.card {
+  padding: 1.5rem;
+}
+
+.texture-card {
+  padding: 1.5rem;
+  background:
+    var(--texture-overlay),
+    linear-gradient(180deg, rgba(75, 55, 42, 0.12), rgba(13, 13, 13, 0.25)),
+    rgba(26, 26, 25, 0.92);
+}
+
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: rgba(60, 45, 34, 0.22);
+}
+
+.small-caption {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.numbered-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.numbered-label::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background-color: var(--accent-main);
+}
+
+/* ---------------------------------------------------------------------------
+   Loader — matières et sceau
+--------------------------------------------------------------------------- */
+
+/* Les deux volets reprennent la matière des panneaux du hero */
+.loader__half--left {
+  background:
+    repeating-linear-gradient(90deg, rgba(232, 226, 216, 0.016) 0, rgba(232, 226, 216, 0.016) 1px, transparent 1px, transparent 7px),
+    radial-gradient(120% 90% at 30% 18%, rgba(109, 106, 102, 0.12), transparent 55%),
+    var(--color-anthracite);
+}
+
+.loader__half--right {
+  border-left: 1px solid rgba(0, 0, 0, 0.65);
+  background:
+    repeating-linear-gradient(0deg, rgba(205, 189, 168, 0.014) 0, rgba(205, 189, 168, 0.014) 2px, transparent 2px, transparent 6px),
+    radial-gradient(110% 80% at 70% 74%, rgba(75, 55, 42, 0.3), transparent 60%),
+    #14100d;
+}
+
+.loader__half::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  pointer-events: none;
+  background-image: var(--hero-grain-texture);
+  background-size: 180px 180px;
+}
+
+.loader__emblem {
+  color: rgba(190, 139, 70, 0.7);
+}
+
+.loader__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.loader__ring-outer,
+.loader__ring-inner {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.loader__ring-inner {
+  opacity: 0.5;
+}
+
+.loader__monogram {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-family: var(--font-title);
+  font-size: clamp(2.3rem, 9vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(232, 226, 216, 0.92);
+  text-shadow: 0 2px 0 rgba(13, 9, 6, 0.5);
+}
+
+.loader__dot {
+  color: var(--accent-secondary);
+}
+
+.loader__line {
+  width: 7rem;
+  height: 1px;
+  overflow: hidden;
+  background: var(--border-subtle);
+}
+
+.loader__line-fill {
+  display: block;
+  height: 100%;
+  background: var(--accent-main);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.loader__label {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Navigation — pièces et matières
+--------------------------------------------------------------------------- */
+/* Barre : bandeau sombre chaud, grain léger, double filet d'assise */
+.site-header {
+  border-bottom: 1px solid rgba(232, 226, 216, 0.07);
+  background:
+    repeating-linear-gradient(90deg, rgba(232, 226, 216, 0.01) 0, rgba(232, 226, 216, 0.01) 1px, transparent 1px, transparent 7px),
+    linear-gradient(180deg, rgba(22, 18, 15, 0.96) 0%, rgba(13, 13, 13, 0.92) 100%);
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  pointer-events: none;
+  background-image: var(--hero-grain-texture);
+  background-size: 180px 180px;
+}
+
+/* Second filet cuivre, en retrait, façon papier à en-tête */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: var(--container-gutter);
+  right: var(--container-gutter);
+  bottom: 4px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(140, 106, 77, 0.3), transparent);
+}
+
+/* Menu ouvert : la barre devient transparente, l'overlay se voit à travers */
+html.nav-locked .site-header {
+  border-bottom-color: transparent;
+  background: transparent;
+}
+
+html.nav-locked .site-header::before,
+html.nav-locked .site-header::after,
+html.nav-locked .site-header__mark {
+  opacity: 0;
+}
+
+.site-header__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.site-header__brand-name {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--text-primary);
+}
+
+.site-header__brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent-main);
+}
+
+/* Repère central : rivet losange entre deux lignes de mesure */
+.site-header__mark {
+  position: relative;
+  width: clamp(3rem, 12vw, 5.5rem);
+  height: 5px;
+  background:
+    linear-gradient(90deg, transparent, rgba(140, 106, 77, 0.3)) left center / calc(50% - 9px) 1px no-repeat,
+    linear-gradient(90deg, rgba(140, 106, 77, 0.3), transparent) right center / calc(50% - 9px) 1px no-repeat;
+}
+
+.site-header__mark::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  translate: -50% -50%;
+  rotate: 45deg;
+  background-color: rgba(168, 135, 85, 0.55);
+}
+
+/* Bouton menu : deux traits et une étiquette mono */
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.2rem;
+  cursor: pointer;
+}
+
+.nav-toggle:focus-visible {
+  outline: 1px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+.nav-toggle__box {
+  position: relative;
+  display: block;
+  width: 1.45rem;
+  height: 0.7rem;
+}
+
+.nav-toggle__line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--text-primary);
+  transition: transform var(--transition-base), top var(--transition-base);
+}
+
+.nav-toggle__line:nth-child(1) {
+  top: 0;
+}
+
+.nav-toggle__line:nth-child(2) {
+  top: calc(100% - 1px);
+}
+
+.nav-toggle.is-open .nav-toggle__line:nth-child(1) {
+  top: 50%;
+  transform: rotate(45deg);
+}
+
+.nav-toggle.is-open .nav-toggle__line:nth-child(2) {
+  top: 50%;
+  transform: rotate(-45deg);
+}
+
+.nav-toggle__text {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Overlay : la matière des panneaux d'atelier */
+.nav-overlay {
+  background:
+    repeating-linear-gradient(90deg, rgba(232, 226, 216, 0.014) 0, rgba(232, 226, 216, 0.014) 1px, transparent 1px, transparent 7px),
+    radial-gradient(110% 80% at 70% 80%, rgba(75, 55, 42, 0.28), transparent 60%),
+    radial-gradient(90% 70% at 25% 15%, rgba(109, 106, 102, 0.1), transparent 55%),
+    var(--color-anthracite);
+}
+
+.nav-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  pointer-events: none;
+  background-image: var(--hero-grain-texture);
+  background-size: 180px 180px;
+}
+
+/* Double filet de certificat, comme dans la scène des prestations */
+.nav-overlay__frame {
+  position: absolute;
+  inset: 0.9rem;
+  border: 1px solid rgba(140, 106, 77, 0.2);
+  outline: 1px solid rgba(140, 106, 77, 0.08);
+  outline-offset: 4px;
+  pointer-events: none;
+}
+
+/* Logo gravé dans la matière du panneau : lettres en creux,
+   liseré de lumière sous les traits, ombre au-dessus */
+.nav-overlay__brand {
+  font-family: var(--font-title);
+  font-size: clamp(2.2rem, 8vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: rgba(10, 9, 8, 0.55);
+  text-shadow:
+    0 1px 0 rgba(205, 189, 168, 0.14),
+    0 2px 2px rgba(205, 189, 168, 0.05),
+    0 -1px 1px rgba(0, 0, 0, 0.65);
+}
+
+.nav-overlay__rule {
+  display: block;
+  width: 3.4rem;
+  height: 1px;
+  margin-top: 0.9rem;
+  background-color: var(--accent-main);
+}
+
+/* Liens façon registre d'atelier */
+.nav-overlay__links li {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.nav-overlay__links li:last-child {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-overlay__links a {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.8rem;
+  padding-block: clamp(0.65rem, 2vh, 1rem);
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 5.6vw, 1.9rem);
+  line-height: 1.15;
+  color: var(--text-primary);
+  transition: color var(--transition-base);
+}
+
+.nav-overlay__index {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--accent-main);
+  transition: color var(--transition-base);
+}
+
+.nav-overlay__links a:hover,
+.nav-overlay__links a:focus-visible {
+  color: var(--accent-secondary);
+}
+
+.nav-overlay__links a:focus-visible {
+  outline: 1px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+/* CTA de prise de rendez-vous sous les liens */
+.nav-overlay__cta {
+  margin-top: clamp(1.3rem, 4vh, 2.2rem);
+}
+
+/* Fiche de contact : petite carte d'atelier au double filet */
+.nav-overlay__contact {
+  position: relative;
+  width: min(100%, 19rem);
+  padding: 0.95rem 1.2rem 1.05rem;
+  border: 1px solid var(--border-warm);
+  font-style: normal;
+  background: rgba(13, 13, 13, 0.32);
+}
+
+.nav-overlay__contact::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(168, 135, 85, 0.14);
+  pointer-events: none;
+}
+
+.nav-overlay__contact-title {
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+}
+
+.nav-overlay__contact-line {
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.nav-overlay__contact-line a {
+  color: var(--text-secondary);
+  transition: color var(--transition-base);
+}
+
+.nav-overlay__contact-line a:hover,
+.nav-overlay__contact-line a:focus-visible {
+  color: var(--accent-secondary);
+}
+
+.nav-overlay__contact-line span {
+  margin-inline: 0.3rem;
+  color: var(--accent-main);
+}
+
+.nav-overlay__contact-hours {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-main);
+}
+
+/* Réseaux : icône dans un cachet rond, nom en dessous */
+.nav-overlay__socials {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.7rem;
+}
+
+.nav-overlay__socials a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  transition: color var(--transition-base);
+}
+
+.nav-overlay__social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid rgba(140, 106, 77, 0.42);
+  border-radius: 50%;
+  transition: border-color var(--transition-base);
+}
+
+.nav-overlay__social-icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.nav-overlay__social-name {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.nav-overlay__socials a:hover,
+.nav-overlay__socials a:focus-visible {
+  color: var(--accent-secondary);
+}
+
+.nav-overlay__socials a:hover .nav-overlay__social-icon,
+.nav-overlay__socials a:focus-visible .nav-overlay__social-icon {
+  border-color: rgba(168, 135, 85, 0.75);
+}
+
+/* ---------------------------------------------------------------------------
+   Pinned hero story — surfaces et pièces
+--------------------------------------------------------------------------- */
+
+/* Fond peint visible si la vidéo ne charge pas */
+.hero-media__fallback {
+  z-index: 0;
+  background:
+    radial-gradient(80% 60% at 72% 22%, rgba(168, 135, 85, 0.14), transparent 60%),
+    radial-gradient(110% 90% at 22% 82%, rgba(75, 55, 42, 0.3), transparent 65%),
+    linear-gradient(180deg, #14110f 0%, var(--color-charcoal) 100%);
+}
+
+.hero-video {
+  z-index: 1;
+  filter:
+    sepia(0.38)
+    saturate(0.64)
+    contrast(1.14)
+    brightness(0.82)
+    hue-rotate(-7deg);
+}
+
+/* Patine argentique : voile ambré, hautes lumières fanées et usure de pellicule. */
+.hero-media::before,
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-media::before {
+  z-index: 2;
+  opacity: 0.68;
+  background:
+    radial-gradient(70% 55% at 86% 6%, rgba(188, 118, 52, 0.2), transparent 64%),
+    radial-gradient(45% 80% at 0% 44%, rgba(89, 48, 24, 0.26), transparent 74%),
+    linear-gradient(112deg, rgba(82, 46, 25, 0.24), rgba(143, 103, 60, 0.05) 48%, rgba(31, 42, 35, 0.18));
+  mix-blend-mode: color;
+}
+
+.hero-media::after {
+  z-index: 4;
+  opacity: 0.22;
+  background-image:
+    linear-gradient(90deg, transparent 0 11%, rgba(245, 224, 185, 0.12) 11.08%, transparent 11.18% 76%, rgba(24, 14, 8, 0.3) 76.08%, transparent 76.18%),
+    repeating-linear-gradient(0deg, rgba(245, 229, 203, 0.025) 0 1px, transparent 1px 4px),
+    var(--hero-grain-texture);
+  background-size: auto, auto, 210px 210px;
+  mix-blend-mode: soft-light;
+}
+
+/* Voile chaud : lisibilité, noirs légèrement levés et vignettage optique. */
+.hero-overlay {
+  opacity: var(--hero-overlay-opacity);
+  background:
+    radial-gradient(115% 88% at 50% 40%, transparent 34%, rgba(13, 9, 6, 0.38) 70%, rgba(7, 6, 5, 0.76) 100%),
+    linear-gradient(180deg, rgba(20, 15, 11, 0.28) 0%, rgba(18, 13, 9, 0.04) 36%, rgba(16, 11, 8, 0.7) 100%),
+    linear-gradient(148deg, rgba(99, 60, 30, 0.22) 0%, rgba(47, 63, 58, 0.08) 58%, rgba(13, 13, 13, 0.18) 100%);
+}
+
+.hero-media .hero-overlay {
+  z-index: 3;
+}
+
+/* Encadrement d'affiche et marques d'atelier propres à la première scène. */
+.hero-intro-frame {
+  position: absolute;
+  inset: 1rem;
+  z-index: 1;
+  border: 1px solid rgba(224, 203, 168, 0.22);
+  box-shadow:
+    inset 0 0 0 3px rgba(15, 11, 8, 0.2),
+    inset 0 0 0 4px rgba(224, 203, 168, 0.055);
+  pointer-events: none;
+}
+
+.hero-intro-frame::before,
+.hero-intro-frame::after {
+  content: "";
+  position: absolute;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-color: rgba(202, 158, 91, 0.72);
+}
+
+.hero-intro-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.hero-intro-frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+
+.hero-intro-frame__reference,
+.hero-intro-frame__legend {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(221, 197, 157, 0.58);
+}
+
+.hero-intro-frame__reference {
+  top: 1rem;
+  left: 1rem;
+}
+
+.hero-intro-frame__legend {
+  right: 0.75rem;
+  bottom: 6.6rem;
+  display: none;
+  writing-mode: vertical-rl;
+}
+
+.hero-intro-seal {
+  position: absolute;
+  top: clamp(3.6rem, 9vh, 5.8rem);
+  right: clamp(1rem, 4vw, 3.6rem);
+  display: grid;
+  place-content: center;
+  width: clamp(4.9rem, 19vw, 6.25rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(190, 139, 70, 0.58);
+  border-radius: 50%;
+  text-align: center;
+  transform: rotate(5deg);
+  background: rgba(57, 34, 20, 0.1);
+  box-shadow:
+    inset 0 0 0 4px rgba(13, 10, 8, 0.25),
+    inset 0 0 0 5px rgba(190, 139, 70, 0.2);
+}
+
+.hero-intro-seal::before,
+.hero-intro-seal::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 0.48rem;
+  height: 1px;
+  background: rgba(190, 139, 70, 0.58);
+}
+
+.hero-intro-seal::before {
+  left: 0.52rem;
+}
+
+.hero-intro-seal::after {
+  right: 0.52rem;
+}
+
+.hero-intro-seal__monogram {
+  font-family: var(--font-title);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  color: rgba(230, 201, 157, 0.78);
+}
+
+.hero-intro-seal__monogram span {
+  color: rgba(190, 139, 70, 0.7);
+}
+
+.hero-intro-seal__copy {
+  margin-top: 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.42rem;
+  line-height: 1.45;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: rgba(221, 197, 157, 0.6);
+}
+
+/* Bande centrale inspirée des cartouches d'imprimeur et plaques d'atelier. */
+.hero-intro-band {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  width: 100%;
+  padding-block: clamp(1.65rem, 4.5vh, 2.8rem);
+  overflow: visible;
+}
+
+.hero-intro-band::before,
+.hero-intro-band::after {
+  content: "";
+  position: absolute;
+  inset: -0.25rem -1.5vw;
+  pointer-events: none;
+  transform: rotate(-0.7deg) scale(1.015);
+  transform-origin: center;
+}
+
+.hero-intro-band::before {
+  z-index: 0;
+  border-block: 1px solid rgba(148, 104, 66, 0.62);
+  /* Deux filets perlés façon letterpress courent à l'intérieur
+     des bords haut et bas du cartouche */
+  background-image:
+    repeating-linear-gradient(90deg, rgba(211, 181, 139, 0.22) 0, rgba(211, 181, 139, 0.22) 3px, transparent 3px, transparent 8px),
+    repeating-linear-gradient(90deg, rgba(211, 181, 139, 0.18) 0, rgba(211, 181, 139, 0.18) 3px, transparent 3px, transparent 8px),
+    linear-gradient(90deg, rgba(43, 29, 20, 0.95), rgba(20, 15, 12, 0.985) 18% 82%, rgba(43, 29, 20, 0.95)),
+    repeating-linear-gradient(92deg, rgba(228, 206, 174, 0.018) 0, rgba(228, 206, 174, 0.018) 1px, transparent 1px, transparent 7px);
+  background-size:
+    min(44vw, 20rem) 1px,
+    min(44vw, 20rem) 1px,
+    100% 100%,
+    100% 100%;
+  background-position:
+    center 7px,
+    center calc(100% - 8px),
+    center,
+    center;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-color: #17110d;
+  box-shadow:
+    0 -18px 50px rgba(5, 4, 3, 0.28),
+    0 18px 50px rgba(5, 4, 3, 0.38),
+    inset 0 5px 0 -4px rgba(211, 181, 139, 0.1),
+    inset 0 -5px 0 -4px rgba(211, 181, 139, 0.08);
+}
+
+/* Rivets losange au centre des bords, écho du repère de la barre */
+.hero-intro-band__rivet {
+  position: absolute;
+  left: 50%;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  translate: -50%;
+  rotate: 45deg;
+  background-color: rgba(190, 139, 70, 0.78);
+  box-shadow: inset 0 0 0 2px rgba(23, 15, 10, 0.5);
+}
+
+.hero-intro-band__rivet--top {
+  top: calc(-0.25rem - 3px);
+}
+
+.hero-intro-band__rivet--bottom {
+  bottom: calc(-0.25rem - 3px);
+}
+
+/* Surtitre d'imprimeur, encadré de deux tirets */
+.hero-intro-plaque__kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.26em;
+  color: rgba(221, 197, 157, 0.66);
+}
+
+.hero-intro-plaque__kicker::before,
+.hero-intro-plaque__kicker::after {
+  content: "";
+  width: 1.1rem;
+  height: 1px;
+  background-color: rgba(190, 139, 70, 0.5);
+}
+
+.hero-intro-band::after {
+  z-index: 1;
+  opacity: 0.055;
+  background-image: var(--hero-grain-texture);
+  background-size: 190px 190px;
+  mix-blend-mode: screen;
+}
+
+.hero-intro-band .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-intro-plaque {
+  position: relative;
+}
+
+.hero-intro-plaque::before,
+.hero-intro-plaque::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: clamp(1.3rem, 4vw, 3.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 135, 85, 0.42));
+}
+
+.hero-intro-plaque::before {
+  right: calc(100% + clamp(1.1rem, 3vw, 2.8rem));
+}
+
+.hero-intro-plaque::after {
+  left: calc(100% + clamp(1.1rem, 3vw, 2.8rem));
+  transform: rotate(180deg);
+}
+
+.hero-intro-plaque__rule {
+  display: block;
+  width: 4.4rem;
+  height: 1px;
+  margin: 1.1rem auto 0;
+  background: linear-gradient(90deg, transparent, rgba(190, 139, 70, 0.9), transparent);
+}
+
+.hero-content--intro .hero-kicker {
+  text-shadow: 0 1px 14px rgba(8, 6, 5, 0.7);
+}
+
+.hero-content--intro .hero-title {
+  max-width: none;
+  margin-top: 0;
+  margin-inline: auto;
+  text-wrap: balance;
+  text-shadow:
+    0 2px 0 rgba(30, 18, 10, 0.48),
+    0 6px 16px rgba(4, 3, 3, 0.48);
+}
+
+.hero-content--intro .hero-title__accent {
+  position: relative;
+  display: inline-block;
+  color: #c79a5a;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.hero-content--intro .hero-title__accent::after {
+  content: "";
+  position: absolute;
+  right: 0.04em;
+  bottom: 0.03em;
+  left: 0.06em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(199, 154, 90, 0.72) 14% 86%, transparent);
+  transform: rotate(-1.5deg);
+}
+
+.hero-overlay--workshop {
+  background:
+    radial-gradient(130% 100% at 50% 40%, transparent 48%, rgba(10, 9, 8, 0.5) 100%),
+    linear-gradient(0deg, rgba(13, 13, 13, 0.58) 0%, rgba(13, 13, 13, 0.14) 45%, rgba(13, 13, 13, 0.2) 100%);
+}
+
+.hero-grain {
+  opacity: var(--hero-grain-opacity);
+  background-image: var(--hero-grain-texture);
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+}
+
+/* Fond de la scène 3 : image d'atelier + décor peint en secours */
+.hero-workshop-bg {
+  transform-origin: center;
+  filter: saturate(0.82) contrast(1.02);
+  background:
+    url("../assets/images/workshop/m-road-workshop-scene.jpg") center / cover no-repeat,
+    radial-gradient(85% 65% at 76% 18%, rgba(168, 135, 85, 0.18), transparent 60%),
+    radial-gradient(60% 45% at 24% 30%, rgba(205, 189, 168, 0.06), transparent 65%),
+    radial-gradient(120% 80% at 32% 86%, rgba(75, 55, 42, 0.34), transparent 65%),
+    linear-gradient(180deg, #181512 0%, #100e0c 100%);
+}
+
+/* CTA sobre, angles droits, étiquette d'atelier */
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0;
+  padding: 0.85rem 1.3rem;
+  border: 1px solid var(--border-warm);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: rgba(13, 13, 13, 0.35);
+  box-shadow: inset 0 0 0 3px rgba(211, 181, 139, 0.035);
+  transition:
+    color var(--transition-base),
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-fast);
+}
+
+.hero-cta::after {
+  content: "";
+  width: 1.4rem;
+  height: 1px;
+  background-color: var(--accent-main);
+  transition: width var(--transition-base);
+}
+
+.hero-cta:hover,
+.hero-cta:focus-visible {
+  color: var(--text-primary);
+  border-color: rgba(168, 135, 85, 0.6);
+  background: rgba(60, 45, 34, 0.35);
+}
+
+.hero-cta:hover::after,
+.hero-cta:focus-visible::after {
+  width: 2.1rem;
+}
+
+.hero-cta:focus-visible {
+  outline: 1px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+.hero-cta--primary {
+  border-color: rgba(185, 138, 98, 0.56);
+  color: var(--color-off-white);
+  font-weight: 500;
+  background:
+    repeating-linear-gradient(90deg, rgba(232, 226, 216, 0.025) 0 1px, transparent 1px 6px),
+    #734a32;
+  box-shadow:
+    inset 0 0 0 3px rgba(30, 19, 13, 0.22),
+    4px 4px 0 rgba(8, 6, 5, 0.26);
+}
+
+.hero-cta--primary::after {
+  background-color: rgba(232, 226, 216, 0.7);
+}
+
+.hero-cta--primary:hover,
+.hero-cta--primary:focus-visible {
+  color: var(--color-off-white);
+  border-color: rgba(205, 162, 119, 0.72);
+  background:
+    repeating-linear-gradient(90deg, rgba(232, 226, 216, 0.032) 0 1px, transparent 1px 6px),
+    #81543a;
+  box-shadow:
+    inset 0 0 0 3px rgba(30, 19, 13, 0.2),
+    5px 5px 0 rgba(8, 6, 5, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Panneaux d'atelier */
+.hero-shutter--first {
+  background:
+    linear-gradient(90deg, rgba(13, 13, 13, 0.38) 0%, rgba(13, 13, 13, 0) 16%, rgba(13, 13, 13, 0) 84%, rgba(13, 13, 13, 0.42) 100%),
+    repeating-linear-gradient(90deg, rgba(232, 226, 216, 0.016) 0, rgba(232, 226, 216, 0.016) 1px, transparent 1px, transparent 7px),
+    radial-gradient(120% 90% at 30% 18%, rgba(109, 106, 102, 0.12), transparent 55%),
+    radial-gradient(90% 70% at 75% 80%, rgba(47, 63, 58, 0.1), transparent 60%),
+    var(--color-anthracite);
+}
+
+.hero-shutter--second {
+  border-left: 1px solid rgba(0, 0, 0, 0.65);
+  background:
+    linear-gradient(90deg, rgba(13, 13, 13, 0.42) 0%, rgba(13, 13, 13, 0) 18%),
+    repeating-linear-gradient(0deg, rgba(205, 189, 168, 0.014) 0, rgba(205, 189, 168, 0.014) 2px, transparent 2px, transparent 6px),
+    radial-gradient(110% 80% at 70% 74%, rgba(75, 55, 42, 0.3), transparent 60%),
+    radial-gradient(70% 55% at 30% 20%, rgba(60, 45, 34, 0.24), transparent 55%),
+    #14100d;
+}
+
+.hero-shutter::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: var(--hero-grain-texture);
+  background-size: 180px 180px;
+}
+
+/* Marquage technique discret sur chaque panneau */
+.hero-shutter__mark {
+  position: absolute;
+  bottom: 2rem;
+  display: none;
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(205, 189, 168, 0.28);
+}
+
+.hero-shutter--first .hero-shutter__mark {
+  right: 1.4rem;
+}
+
+.hero-shutter--second .hero-shutter__mark {
+  left: 1.4rem;
+}
+
+/* Scène 2 — héritage et transmission, mur d'archives sur les panneaux */
+.hero-heritage__number {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-secondary);
+}
+
+.hero-heritage__title {
+  margin-top: 0.8rem;
+  font-size: clamp(1.9rem, 7.5vw, 3.4rem);
+}
+
+.hero-heritage__rule {
+  width: 4.5rem;
+  height: 1px;
+  margin: 1.1rem auto 0;
+  background-color: var(--accent-main);
+  transform-origin: center;
+}
+
+.hero-heritage__text {
+  max-width: 46ch;
+  margin: 0.9rem auto 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* Photographie ancienne collée sur le panneau : tirage papier crème,
+   ruban patiné, image sépia, très légère rotation */
+.hero-photo-card {
+  position: relative;
+  width: 100%;
+  max-width: 13.5rem;
+  padding: 0.45rem 0.45rem 0;
+  background:
+    radial-gradient(120% 90% at 18% 8%, rgba(140, 106, 77, 0.14), transparent 55%),
+    radial-gradient(90% 70% at 85% 92%, rgba(109, 106, 102, 0.1), transparent 60%),
+    linear-gradient(175deg, #d8ccb6 0%, #cbbca3 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(75, 55, 42, 0.14),
+    0 10px 16px -10px rgba(0, 0, 0, 0.55);
+}
+
+.hero-heritage__cards--left .hero-photo-card:nth-child(1) {
+  rotate: -2.2deg;
+}
+
+.hero-heritage__cards--left .hero-photo-card:nth-child(2) {
+  rotate: 1.6deg;
+}
+
+.hero-heritage__cards--right .hero-photo-card:nth-child(1) {
+  rotate: 2deg;
+}
+
+.hero-heritage__cards--right .hero-photo-card:nth-child(2) {
+  rotate: -1.4deg;
+}
+
+/* Ruban adhésif vieilli qui fixe le tirage au panneau */
+.hero-photo-card__tape {
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  width: 3.2rem;
+  height: 1.05rem;
+  translate: -50%;
+  rotate: -3deg;
+  clip-path: polygon(2% 8%, 98% 0, 100% 92%, 0 100%);
+  background: linear-gradient(180deg, rgba(216, 205, 185, 0.3), rgba(205, 189, 168, 0.16));
+}
+
+.hero-heritage__cards--left .hero-photo-card:nth-child(2) .hero-photo-card__tape,
+.hero-heritage__cards--right .hero-photo-card:nth-child(1) .hero-photo-card__tape {
+  rotate: 2.5deg;
+}
+
+.hero-photo-card__image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(60, 45, 34, 0.4);
+  background-position: center;
+  background-size: cover;
+  filter: sepia(0.24) saturate(0.78) contrast(0.94);
+}
+
+/* Grain et vignettage du tirage */
+.hero-photo-card__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image: var(--hero-grain-texture);
+  background-size: 140px 140px;
+  box-shadow: inset 0 0 2.2rem rgba(13, 13, 13, 0.55);
+}
+
+/* Décors peints en attendant les vraies photographies */
+.hero-photo-card__image--1 {
+  background-image:
+    url("../assets/images/workshop/heritage1.png"),
+    radial-gradient(80% 65% at 30% 25%, rgba(168, 135, 85, 0.4), transparent 60%),
+    linear-gradient(160deg, #57432f 0%, #2e2318 55%, #1d1712 100%);
+}
+
+.hero-photo-card__image--2 {
+  background-image:
+    url("../assets/images/workshop/heritage2.png"),
+    radial-gradient(70% 60% at 52% 42%, rgba(140, 106, 77, 0.5), transparent 70%),
+    linear-gradient(180deg, #4a3a29 0%, #241c14 100%);
+}
+
+.hero-photo-card__image--3 {
+  background-image:
+    url("../assets/images/workshop/heritage3.png"),
+    repeating-linear-gradient(115deg, rgba(205, 189, 168, 0.05) 0, rgba(205, 189, 168, 0.05) 2px, transparent 2px, transparent 9px),
+    linear-gradient(200deg, #4a3a2a 0%, #241c14 100%);
+}
+
+.hero-photo-card__image--4 {
+  background-image:
+    url("../assets/images/workshop/heritage4.png"),
+    radial-gradient(75% 60% at 72% 20%, rgba(168, 135, 85, 0.34), transparent 60%),
+    linear-gradient(180deg, #5d4936 0%, #2b2117 60%, #1a1410 100%);
+}
+
+.hero-photo-card__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding-block: 0.45rem 0.55rem;
+  text-align: center;
+}
+
+.hero-photo-card__label {
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: var(--color-dark-wood);
+}
+
+.hero-photo-card__ref {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(75, 55, 42, 0.75);
+}
+
+/* Scène 3 — rappel vertical de la jointure des panneaux, centré */
+.hero-workshop-line {
+  display: block;
+  width: 1px;
+  height: 2.2rem;
+  margin: 0 auto 1rem;
+  background-color: var(--border-warm);
+}
+
+.hero-services__title {
+  margin-top: 0.8rem;
+  font-size: clamp(1.9rem, 7.5vw, 3.4rem);
+}
+
+/* Fond décoré : roue gravée façon cadran et double filet de certificat,
+   en teintes patinées très discrètes */
+.hero-workshop-decor {
+  opacity: 0.75;
+}
+
+.hero-workshop-decor::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: clamp(-14rem, -20vw, -9rem);
+  width: clamp(22rem, 46vw, 36rem);
+  height: clamp(22rem, 46vw, 36rem);
+  transform: translateY(-50%);
+  border: 1px solid rgba(168, 135, 85, 0.13);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 57.5%, rgba(168, 135, 85, 0.08) 58%, transparent 59.5%),
+    radial-gradient(circle, transparent 39.5%, rgba(205, 189, 168, 0.06) 40%, transparent 41.5%);
+}
+
+.hero-workshop-decor::after {
+  content: "";
+  position: absolute;
+  inset: 0.9rem;
+  border: 1px solid rgba(140, 106, 77, 0.18);
+  outline: 1px solid rgba(140, 106, 77, 0.08);
+  outline-offset: 4px;
+}
+
+/* M-ROAD gravé verticalement dans la matière du fond : lettres sombres
+   en creux, fin liseré de lumière en bas de trait — le grain global de la
+   scène passe par-dessus et texture les lettres. */
+.hero-workshop-decor__brand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  writing-mode: vertical-rl;
+  white-space: nowrap; /* une seule colonne, jamais de repli */
+  font-family: var(--font-title);
+  font-size: clamp(2.4rem, 8vh, 5rem);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(10, 9, 8, 0.42);
+  text-shadow:
+    0 1px 0 rgba(205, 189, 168, 0.12),
+    0 2px 2px rgba(205, 189, 168, 0.04),
+    0 -1px 1px rgba(0, 0, 0, 0.62);
+}
+
+/* Plaque d'atelier : métal peint patiné, double filet, rivets aux coins,
+   brossage vertical, coins usés et bord haut pris dans la lumière.
+   Bouton car chaque plaque ouvrira une fiche détaillée. */
+.hero-service-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 1.1rem 0.8rem 0.95rem;
+  border: 1px solid var(--border-warm);
+  text-align: center;
+  cursor: pointer;
+  background:
+    radial-gradient(circle 1.5px at 9px 9px, rgba(168, 135, 85, 0.5) 1.5px, transparent 2px),
+    radial-gradient(circle 1.5px at calc(100% - 9px) 9px, rgba(168, 135, 85, 0.5) 1.5px, transparent 2px),
+    radial-gradient(circle 1.5px at 9px calc(100% - 9px), rgba(168, 135, 85, 0.5) 1.5px, transparent 2px),
+    radial-gradient(circle 1.5px at calc(100% - 9px) calc(100% - 9px), rgba(168, 135, 85, 0.5) 1.5px, transparent 2px),
+    repeating-linear-gradient(90deg, rgba(232, 226, 216, 0.014) 0, rgba(232, 226, 216, 0.014) 1px, transparent 1px, transparent 6px),
+    radial-gradient(45% 35% at 0% 100%, rgba(8, 6, 5, 0.4), transparent 70%),
+    radial-gradient(40% 30% at 100% 0%, rgba(8, 6, 5, 0.32), transparent 70%),
+    radial-gradient(30% 22% at 74% 82%, rgba(75, 55, 42, 0.2), transparent 75%),
+    radial-gradient(22% 16% at 18% 28%, rgba(109, 106, 102, 0.12), transparent 75%),
+    radial-gradient(110% 90% at 30% 15%, rgba(75, 55, 42, 0.28), transparent 60%),
+    linear-gradient(180deg, rgba(26, 26, 25, 0.94) 0%, rgba(20, 16, 13, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(205, 189, 168, 0.07),
+    inset 0 0 1.8rem rgba(8, 6, 5, 0.38),
+    3px 3px 0 rgba(8, 6, 5, 0.24);
+  transition:
+    border-color var(--transition-base),
+    background-color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+/* Plaques posées à la main : jamais parfaitement droites */
+.hero-services__grid .hero-service-card:nth-child(1) {
+  rotate: -0.5deg;
+}
+
+.hero-services__grid .hero-service-card:nth-child(2) {
+  rotate: 0.4deg;
+}
+
+.hero-services__grid .hero-service-card:nth-child(3) {
+  rotate: 0.55deg;
+}
+
+.hero-services__grid .hero-service-card:nth-child(4) {
+  rotate: -0.4deg;
+}
+
+.hero-service-card::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(168, 135, 85, 0.16);
+  pointer-events: none;
+  transition: border-color var(--transition-base);
+}
+
+/* Grain de surface de la plaque */
+.hero-service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  pointer-events: none;
+  background-image: var(--hero-grain-texture);
+  background-size: 160px 160px;
+}
+
+.hero-service-card:hover,
+.hero-service-card:focus-visible {
+  border-color: rgba(168, 135, 85, 0.65);
+  background-color: rgba(60, 45, 34, 0.35);
+}
+
+.hero-service-card:hover::before,
+.hero-service-card:focus-visible::before {
+  border-color: rgba(168, 135, 85, 0.32);
+}
+
+.hero-service-card:focus-visible {
+  outline: 1px solid var(--accent-secondary);
+  outline-offset: 3px;
+}
+
+.hero-service-card__index {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent-main);
+  text-shadow: 0 1px 1px rgba(8, 6, 5, 0.6);
+}
+
+.hero-service-card__name {
+  font-family: var(--font-title);
+  font-size: clamp(1.1rem, 3.4vw, 1.4rem);
+  line-height: 1.15;
+  color: var(--text-primary);
+  text-shadow: 0 1px 1px rgba(8, 6, 5, 0.55);
+}
+
+.hero-service-card__desc {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.hero-service-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color var(--transition-base);
+}
+
+.hero-service-card__more::before {
+  content: "";
+  width: 1.1rem;
+  height: 1px;
+  background-color: var(--accent-main);
+  transition: width var(--transition-base);
+}
+
+.hero-service-card:hover .hero-service-card__more,
+.hero-service-card:focus-visible .hero-service-card__more {
+  color: var(--text-secondary);
+}
+
+.hero-service-card:hover .hero-service-card__more::before,
+.hero-service-card:focus-visible .hero-service-card__more::before {
+  width: 1.7rem;
+}
+
+.hero-workshop-caption {
+  position: absolute;
+  left: var(--container-gutter);
+  bottom: 1.4rem;
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Indicateur de progression, traité comme une annotation d'atelier */
+.hero-scroll-indicator__step {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-secondary);
+}
+
+.hero-scroll-indicator__total {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.hero-scroll-indicator__track {
+  position: relative;
+  width: 1px;
+  height: clamp(3rem, 9vh, 5rem);
+  overflow: hidden;
+  background: var(--border-subtle);
+}
+
+.hero-scroll-indicator__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-main);
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+
+.hero-scroll-indicator__word {
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------------------
+   Avant / après — étude de matière, fiche et comparateur d'atelier
+--------------------------------------------------------------------------- */
+.transformation-section {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding-block: clamp(6rem, 12vw, 10rem);
+  overflow: hidden;
+  scroll-margin-top: 4rem;
+  background:
+    radial-gradient(70% 55% at 88% 12%, rgba(91, 65, 43, 0.24), transparent 65%),
+    radial-gradient(55% 48% at 8% 82%, rgba(47, 63, 58, 0.16), transparent 68%),
+    linear-gradient(118deg, #14100d 0%, #0d0c0a 52%, #17110d 100%);
+}
+
+.transformation-section::before {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(168, 135, 85, 0.6) 18% 82%, transparent);
+}
+
+.transformation-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.34;
+  background:
+    repeating-linear-gradient(0deg, rgba(232, 226, 216, 0.012) 0 1px, transparent 1px 4px),
+    linear-gradient(90deg, transparent 49.9%, rgba(168, 135, 85, 0.035) 50%, transparent 50.1%);
+  pointer-events: none;
+}
+
+.transformation-section__texture {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  opacity: 0.055;
+  background-image: var(--hero-grain-texture);
+  background-size: 220px 220px;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.transformation-section__drawing {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.transformation-section__arc {
+  position: absolute;
+  border: 1px solid rgba(168, 135, 85, 0.08);
+  border-radius: 50%;
+}
+
+.transformation-section__arc--one {
+  top: 8%;
+  right: -18rem;
+  width: 44rem;
+  height: 44rem;
+}
+
+.transformation-section__arc--two {
+  top: calc(8% + 4rem);
+  right: -14rem;
+  width: 36rem;
+  height: 36rem;
+}
+
+.transformation-section__axis {
+  position: absolute;
+  top: 12%;
+  bottom: 10%;
+  left: clamp(1rem, 7vw, 7rem);
+  width: 1px;
+  background: linear-gradient(transparent, rgba(168, 135, 85, 0.14) 12% 88%, transparent);
+}
+
+.transformation-section__axis::before,
+.transformation-section__axis::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(168, 135, 85, 0.25);
+  border-radius: 50%;
+}
+
+.transformation-section__axis::before { top: 0; }
+.transformation-section__axis::after { bottom: 0; }
+
+.transformation-section__ghost {
+  position: absolute;
+  right: -0.08em;
+  bottom: -0.2em;
+  font-family: var(--font-title);
+  font-size: clamp(8rem, 25vw, 24rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: rgba(232, 226, 216, 0.015);
+  white-space: nowrap;
+}
+
+.transformation {
+  position: relative;
+  z-index: 1;
+}
+
+.transformation__head {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.transformation__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(205, 189, 168, 0.66);
+}
+
+.transformation__eyebrow span + span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.transformation__eyebrow span + span::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: rgba(140, 106, 77, 0.7);
+}
+
+.transformation__title {
+  max-width: 13ch;
+  font-size: clamp(2.7rem, 8.2vw, 5.8rem);
+  line-height: 0.94;
+  letter-spacing: 0.005em;
+}
+
+.transformation__title span {
+  color: #b78452;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.transformation__intro {
+  max-width: 34rem;
+}
+
+.transformation__intro > p {
+  font-family: var(--font-title);
+  font-size: clamp(1.18rem, 2.2vw, 1.55rem);
+  line-height: 1.45;
+  color: rgba(232, 226, 216, 0.76);
+}
+
+.transformation__reference {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 1.4rem;
+  margin-top: 1.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(232, 226, 216, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.transformation__reference span + span {
+  color: rgba(168, 135, 85, 0.88);
+}
+
+.transformation__rule {
+  width: 100%;
+  height: 1px;
+  margin-block: clamp(2rem, 5vw, 4rem);
+  background: linear-gradient(90deg, rgba(168, 135, 85, 0.72), rgba(232, 226, 216, 0.1) 55%, transparent);
+}
+
+.transformation__composition {
+  display: grid;
+  gap: clamp(1.4rem, 3vw, 2.25rem);
+  align-items: stretch;
+}
+
+.transformation__visual {
+  min-width: 0;
+}
+
+.transformation__frame {
+  position: relative;
+  padding: clamp(0.45rem, 1vw, 0.75rem);
+  border: 1px solid rgba(205, 189, 168, 0.2);
+  background:
+    repeating-linear-gradient(90deg, rgba(232, 226, 216, 0.018) 0 1px, transparent 1px 8px),
+    #1b1612;
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 4px rgba(7, 6, 5, 0.42);
+}
+
+.transformation__frame::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  inset: 0.26rem;
+  border: 1px solid rgba(168, 135, 85, 0.14);
+  pointer-events: none;
+}
+
+.transformation__rivet {
+  position: absolute;
+  z-index: 5;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #8a735d;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.22), 0 1px 2px #000;
+}
+
+.transformation__rivet--tl { top: 0.28rem; left: 0.28rem; }
+.transformation__rivet--tr { top: 0.28rem; right: 0.28rem; }
+.transformation__rivet--bl { bottom: 0.28rem; left: 0.28rem; }
+.transformation__rivet--br { right: 0.28rem; bottom: 0.28rem; }
+
+.before-after {
+  --compare-position: 50%;
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #0b0a09;
+  cursor: ew-resize;
+}
+
+.before-after::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  box-shadow: inset 0 0 80px rgba(8, 6, 5, 0.38);
+  pointer-events: none;
+}
+
+.before-after__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.before-after__image--after {
+  z-index: 1;
+}
+
+.before-after__image--before {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--compare-position)) 0 0);
+  will-change: clip-path;
+}
+
+.before-after__wash {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  opacity: 0.13;
+  background:
+    linear-gradient(135deg, rgba(99, 60, 30, 0.16), transparent 46%, rgba(47, 63, 58, 0.08)),
+    var(--hero-grain-texture);
+  background-size: auto, 240px 240px;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+.before-after__label {
+  position: absolute;
+  z-index: 6;
+  top: clamp(0.8rem, 2vw, 1.4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgba(232, 226, 216, 0.2);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-off-white);
+  background: rgba(15, 12, 10, 0.72);
+  box-shadow: 3px 3px 0 rgba(8, 6, 5, 0.24);
+  pointer-events: none;
+}
+
+.before-after__label small {
+  font-size: 0.42rem;
+  letter-spacing: 0.12em;
+  color: rgba(205, 189, 168, 0.66);
+}
+
+.before-after__label--before { left: clamp(0.8rem, 2vw, 1.4rem); }
+.before-after__label--after { right: clamp(0.8rem, 2vw, 1.4rem); text-align: right; }
+
+.before-after__divider {
+  position: absolute;
+  z-index: 7;
+  top: 0;
+  bottom: 0;
+  left: var(--compare-position);
+  width: 1px;
+  background: rgba(232, 226, 216, 0.88);
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.75);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.before-after__handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(2.6rem, 5vw, 3.5rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(221, 197, 157, 0.82);
+  border-radius: 50%;
+  color: var(--color-papyrus);
+  background: #2f2118;
+  box-shadow:
+    inset 0 0 0 4px rgba(13, 10, 8, 0.5),
+    0 8px 24px rgba(0, 0, 0, 0.42);
+  transform: translate(-50%, -50%);
+}
+
+.before-after__handle svg {
+  width: 1.7rem;
+}
+
+.before-after__range {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.before-after:focus-within {
+  outline: 1px solid rgba(205, 162, 119, 0.9);
+  outline-offset: 4px;
+}
+
+.transformation__visual-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.48rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(109, 106, 102, 0.84);
+}
+
+.transformation__visual-footer > span:last-child {
+  margin-left: auto;
+  text-align: right;
+}
+
+.transformation__visual-scale {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.transformation__visual-scale i {
+  display: block;
+  width: 1px;
+  height: 5px;
+  background: rgba(140, 106, 77, 0.72);
+}
+
+.transformation__visual-scale i:nth-child(3) { height: 9px; }
+
+.transformation-sheet {
+  position: relative;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid rgba(205, 189, 168, 0.18);
+  background:
+    radial-gradient(circle at 82% 12%, rgba(140, 106, 77, 0.13), transparent 28%),
+    repeating-linear-gradient(0deg, rgba(232, 226, 216, 0.013) 0 1px, transparent 1px 4px),
+    rgba(27, 22, 18, 0.94);
+  box-shadow:
+    12px 16px 42px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 4px rgba(8, 6, 5, 0.26);
+}
+
+.transformation-sheet::before,
+.transformation-sheet::after {
+  content: "";
+  position: absolute;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-color: rgba(168, 135, 85, 0.52);
+}
+
+.transformation-sheet::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+
+.transformation-sheet::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+
+.transformation-sheet__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.transformation-sheet__index {
+  font-family: var(--font-title);
+  font-size: clamp(3.4rem, 7vw, 5.4rem);
+  line-height: 0.75;
+  color: rgba(232, 226, 216, 0.08);
+}
+
+.transformation-sheet__stamp {
+  display: grid;
+  place-content: center;
+  width: 4.2rem;
+  aspect-ratio: 1;
+  border: 1px solid rgba(140, 106, 77, 0.52);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 0.43rem;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  color: rgba(205, 162, 119, 0.7);
+  transform: rotate(6deg);
+}
+
+.transformation-sheet__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #a87349;
+}
+
+.transformation-sheet__title {
+  margin-top: 0.55rem;
+  font-size: clamp(1.7rem, 4vw, 2.25rem);
+  line-height: 1.04;
+}
+
+.transformation-sheet__data {
+  margin-top: 1.6rem;
+}
+
+.transformation-sheet__data > div {
+  display: grid;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 0.7rem;
+  padding-block: 0.72rem;
+  border-top: 1px solid rgba(232, 226, 216, 0.1);
+}
+
+.transformation-sheet__data > div:last-child {
+  border-bottom: 1px solid rgba(232, 226, 216, 0.1);
+}
+
+.transformation-sheet__data dt,
+.transformation-sheet__data dd {
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.transformation-sheet__data dt {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.transformation-sheet__data dd {
+  color: rgba(205, 189, 168, 0.86);
+}
+
+.transformation-sheet__quote {
+  margin-top: 1.5rem;
+  font-family: var(--font-title);
+  font-size: 1.18rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: rgba(232, 226, 216, 0.72);
+}
+
+.transformation-sheet__signature {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.transformation-sheet__signature span {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: #9b6944;
+}
+
+.transformation-sheet__signature small {
+  font-family: var(--font-mono);
+  font-size: 0.46rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.transformation__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: clamp(2.8rem, 6vw, 5rem);
+  padding-top: clamp(1.8rem, 4vw, 2.6rem);
+  border-top: 1px solid rgba(232, 226, 216, 0.1);
+}
+
+.transformation-method {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.transformation-method li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0 0.8rem;
+  border-left: 1px solid rgba(232, 226, 216, 0.1);
+}
+
+.transformation-method li:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.transformation-method li > span {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  color: #9b6944;
+}
+
+.transformation-method strong {
+  font-family: var(--font-title);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.transformation-method small {
+  font-size: 0.67rem;
+  color: var(--text-muted);
+}
+
+.transformation__cta {
+  align-self: flex-start;
+  flex: 0 0 auto;
+}

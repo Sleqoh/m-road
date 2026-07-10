@@ -1,0 +1,111 @@
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.08;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 5.25rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 6vw, 3.75rem);
+}
+
+h3 {
+  font-size: clamp(1.35rem, 4vw, 2.1rem);
+}
+
+p,
+span,
+a {
+  color: var(--text-secondary);
+}
+
+
+a {
+  transition: color var(--transition-fast);
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--text-primary);
+}
+
+.text-small {
+  font-size: 0.875rem;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-uppercase {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.text-serif {
+  font-family: var(--font-title);
+}
+
+.text-body {
+  font-family: var(--font-body);
+}
+
+.section-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-secondary);
+}
+
+.section-title {
+  margin-top: 0.65rem;
+}
+
+.section-description {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* Pinned hero story */
+.hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-secondary);
+}
+
+.hero-title {
+  margin-top: 0.9rem;
+  font-size: clamp(2.9rem, 13vw, 5rem);
+  color: var(--text-primary);
+}
+
+.hero-title__accent {
+  color: var(--color-brass);
+}
+
+.hero-lede {
+  margin-top: 1.1rem;
+  max-width: 36ch;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+

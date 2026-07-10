@@ -1,0 +1,314 @@
+@media (max-width: 767px) {
+  .hero-content--intro .hero-title {
+    font-size: clamp(2.8rem, 11.5vw, 3.4rem);
+  }
+
+  .hero-cta-group {
+    gap: 0.6rem;
+  }
+
+  .hero-cta-group .hero-cta {
+    padding-inline: 1rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-gutter: 1.5rem;
+  }
+
+  .section-inner {
+    gap: 2rem;
+  }
+
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card,
+  .texture-card {
+    padding: 1.75rem;
+  }
+
+  .section-description {
+    font-size: 1.05rem;
+  }
+
+  /* Navigation */
+  .site-header {
+    padding-block: 1.1rem;
+  }
+
+  .nav-overlay__links {
+    width: min(100%, 26rem);
+  }
+
+  /* Pinned hero story */
+  :root {
+    --hero-story-height: 380vh;
+    --hero-content-max-width: 34rem;
+  }
+
+  .hero-lede {
+    max-width: 42ch;
+    font-size: 1.05rem;
+  }
+
+  /* Scène 2 : le titre au centre, deux photos à gauche, deux à droite */
+  .hero-heritage {
+    display: grid;
+    grid-template-areas: "left head right";
+    grid-template-columns: 1fr minmax(0, 26rem) 1fr;
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+
+  .hero-heritage__head {
+    grid-area: head;
+  }
+
+  .hero-heritage__cards {
+    grid-area: left;
+    grid-template-columns: 1fr;
+    row-gap: clamp(1.4rem, 4vh, 2.2rem);
+  }
+
+  .hero-heritage__cards--right {
+    grid-area: right;
+  }
+
+  /* Accrochage organique : les tirages ne sont pas alignés au cordeau */
+  .hero-heritage__cards--left .hero-photo-card:nth-child(1) {
+    justify-self: end;
+  }
+
+  .hero-heritage__cards--left .hero-photo-card:nth-child(2) {
+    justify-self: start;
+  }
+
+  .hero-heritage__cards--right .hero-photo-card:nth-child(1) {
+    justify-self: start;
+  }
+
+  .hero-heritage__cards--right .hero-photo-card:nth-child(2) {
+    justify-self: end;
+  }
+
+  .hero-shutter__mark,
+  .hero-workshop-caption {
+    display: block;
+  }
+
+  /* Scène 3 : grille resserrée au centre tant qu'elle est sur 2 colonnes */
+  .hero-services__grid {
+    max-width: 36rem;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  .hero-content--workshop .container {
+    padding-right: 0;
+  }
+
+  /* Desktop : la scène 1 reprend sa composition bas-gauche */
+  .hero-content--intro .container {
+    text-align: left;
+  }
+
+  .hero-content--intro .container > * {
+    margin-inline: 0;
+  }
+
+  .hero-intro-plaque__rule,
+  .hero-content--intro .hero-title {
+    margin-inline: 0;
+  }
+
+  .hero-cta-group {
+    justify-content: flex-start;
+  }
+
+  .hero-intro-frame {
+    inset: 1.35rem;
+  }
+
+  .hero-intro-frame__reference {
+    top: 1.2rem;
+    left: 1.2rem;
+  }
+
+  .hero-intro-frame__legend {
+    display: block;
+  }
+
+  .hero-intro-seal {
+    width: 7rem;
+  }
+
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --container-gutter: 2rem;
+  }
+
+  .grid {
+    gap: 1.5rem;
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .section-inner {
+    gap: 2.5rem;
+  }
+
+  /* Pinned hero story : les deux moitiés de l'écran suivent les panneaux */
+  :root {
+    --hero-story-height: 420vh;
+  }
+
+  .hero-content--intro {
+    padding-block: 0;
+  }
+
+  .hero-intro-frame {
+    inset: 1.75rem;
+  }
+
+  .hero-intro-seal {
+    top: clamp(4.5rem, 11vh, 7rem);
+    right: clamp(2.5rem, 6vw, 6rem);
+    width: 7.75rem;
+  }
+
+  .hero-content--manifesto .container {
+    width: 100%;
+  }
+
+  .hero-heritage {
+    grid-template-columns: 1fr minmax(0, 30rem) 1fr;
+    column-gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .hero-heritage__text {
+    font-size: 1rem;
+  }
+
+  .hero-photo-card {
+    max-width: 15.5rem;
+  }
+
+  /* Scène 3 : les quatre plaques sur une seule rangée */
+  .hero-services__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.6rem);
+    max-width: none;
+  }
+
+  .hero-service-card {
+    padding: 1.5rem 1.1rem 1.3rem;
+    gap: 0.6rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --container-max: 1240px;
+  }
+
+  body {
+    font-size: 1.03rem;
+  }
+
+  /* Pinned hero story */
+  :root {
+    --hero-content-max-width: 36rem;
+  }
+
+  .hero-title {
+    font-size: clamp(4rem, 5.5vw, 5.25rem);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Avant / après
+--------------------------------------------------------------------------- */
+@media (max-width: 520px) {
+  .transformation__eyebrow {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .transformation__eyebrow span + span::before {
+    width: 1.25rem;
+  }
+
+  .before-after__label small {
+    display: none;
+  }
+
+  .transformation__visual-footer > span:last-child {
+    display: none;
+  }
+
+  .transformation-method li {
+    padding-inline: 0.55rem;
+  }
+
+  .transformation-method small {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .transformation__head {
+    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  }
+
+  .transformation-sheet__data {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+
+  .transformation-sheet__data > div:nth-child(2) {
+    border-top: 1px solid rgba(232, 226, 216, 0.1);
+  }
+
+  .transformation-sheet__data > div:last-child {
+    border-bottom: 0;
+  }
+
+  .transformation__footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .transformation-method {
+    width: min(100%, 38rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .transformation__composition {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
+  }
+
+  .transformation-sheet__data {
+    display: block;
+  }
+
+  .transformation-sheet__data > div:last-child {
+    border-bottom: 1px solid rgba(232, 226, 216, 0.1);
+  }
+}

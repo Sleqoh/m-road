@@ -1,0 +1,63 @@
+:root {
+  --color-anthracite: #1a1a19;
+  --color-charcoal: #0d0d0d;
+  --color-workshop-brown: #4b372a;
+  --color-patinated-bronze: #8c6a4d;
+  --color-off-white: #e8e2d8;
+  --color-papyrus: #cdbda8;
+  --color-bottle-green: #2f3f3a;
+  --color-aged-steel: #6d6a66;
+
+  --color-brass: #a88755;
+  --color-dark-wood: #3c2d22;
+  --color-stone-grey: #7a746c;
+
+  --bg-main: var(--color-charcoal);
+  --bg-secondary: var(--color-anthracite);
+  --text-primary: var(--color-off-white);
+  --text-secondary: var(--color-papyrus);
+  --text-muted: var(--color-aged-steel);
+  --accent-main: var(--color-patinated-bronze);
+  --accent-secondary: var(--color-brass);
+  --border-subtle: rgba(232, 226, 216, 0.14);
+  --border-warm: rgba(140, 106, 77, 0.45);
+
+  --font-title: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --container-max: 1200px;
+  --container-gutter: 1rem;
+  --section-space: clamp(4rem, 10vw, 7rem);
+  --section-space-tight: clamp(2.5rem, 7vw, 4rem);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --transition-fast: 180ms ease;
+  --transition-base: 320ms ease;
+  --transition-slow: 700ms ease;
+  --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.16);
+  --texture-overlay:
+    radial-gradient(circle at 20% 20%, rgba(205, 189, 168, 0.045), transparent 28%),
+    radial-gradient(circle at 80% 12%, rgba(140, 106, 77, 0.035), transparent 24%),
+    radial-gradient(circle at 30% 80%, rgba(109, 106, 102, 0.035), transparent 26%);
+
+  /* Pinned hero story */
+  --hero-story-height: 330vh;
+  --hero-content-max-width: 32rem;
+  --hero-overlay-opacity: 0.85;
+  --hero-grain-opacity: 0.07;
+  --hero-ease: cubic-bezier(0.33, 0, 0.2, 1);
+  --hero-entry-duration: 1000ms;
+  --hero-grain-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  --z-nav-overlay: 55;
+  --z-site-header: 60;
+  --z-loader: 80;
+
+  --z-hero-scene-workshop: 1;
+  --z-hero-scene-intro: 2;
+  --z-hero-shutters: 3;
+  --z-hero-manifesto: 4;
+  --z-hero-grain: 5;
+  --z-hero-indicator: 6;
+}

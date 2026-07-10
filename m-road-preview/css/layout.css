@@ -1,0 +1,401 @@
+.container {
+  width: min(100% - (var(--container-gutter) * 2), var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-space);
+}
+
+.section-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.grid-2,
+.grid-3 {
+  grid-template-columns: 1fr;
+}
+
+.pinned-section {
+  position: relative;
+}
+
+.fullscreen {
+  min-height: 100vh;
+}
+
+.content-block,
+.media-block {
+  position: relative;
+}
+
+.content-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Loader — deux volets pleine hauteur, sceau centré
+--------------------------------------------------------------------------- */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  overflow: hidden;
+}
+
+.loader.is-gone {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader__half {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 50.5%;
+  overflow: hidden;
+}
+
+.loader__half--left {
+  left: 0;
+}
+
+.loader__half--right {
+  right: 0;
+}
+
+/* Chaque copie du sceau est centrée sur le viewport : le volet la clippe
+   à la jointure, et l'emporte avec lui à l'ouverture. */
+.loader__emblem {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-content: center;
+  width: clamp(7.5rem, 30vw, 9.5rem);
+  aspect-ratio: 1;
+}
+
+.loader__half--left .loader__emblem {
+  left: 50vw;
+  translate: -50% -50%;
+}
+
+.loader__half--right .loader__emblem {
+  right: 50vw;
+  translate: 50% -50%;
+}
+
+/* Ligne et mention, sous le sceau */
+.loader__content {
+  position: absolute;
+  top: calc(50% + clamp(3.75rem, 15vw, 4.75rem) + 1.5rem);
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3rem;
+  translate: -50%;
+}
+
+/* Pas de scroll tant que l'atelier n'est pas ouvert */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Navigation — barre fixe et overlay plein écran
+--------------------------------------------------------------------------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-site-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem var(--container-gutter);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  transition: transform 460ms cubic-bezier(0.33, 0, 0.2, 1);
+}
+
+/* Au scroll vers le bas, la barre glisse hors de l'écran */
+.site-header--hidden {
+  transform: translate3d(0, -105%, 0);
+}
+
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-nav-overlay);
+  visibility: hidden;
+  transform: translate3d(0, -100%, 0);
+  overflow: hidden;
+}
+
+.nav-overlay.is-open {
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+}
+
+.nav-overlay__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding: calc(3.6rem + env(safe-area-inset-top, 0px)) var(--container-gutter) 1.6rem;
+  text-align: center;
+}
+
+.nav-overlay__links {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 22rem);
+  margin-top: clamp(1.2rem, 4vh, 2.4rem);
+}
+
+.nav-overlay__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.4rem;
+}
+
+/* Verrouillage du scroll quand le menu est ouvert */
+html.nav-locked,
+html.nav-locked body {
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+   Pinned hero story
+   Une section haute, un conteneur sticky plein écran, trois scènes empilées.
+--------------------------------------------------------------------------- */
+.hero-story {
+  position: relative;
+  height: var(--hero-story-height);
+  background-color: var(--bg-main);
+}
+
+.hero-story__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-scene.is-active {
+  pointer-events: auto;
+}
+
+.hero-scene--intro {
+  z-index: var(--z-hero-scene-intro);
+}
+
+/* Une fois les panneaux fermés, la vidéo n'a plus besoin d'être peinte. */
+.hero-scene--intro.is-covered .hero-media {
+  visibility: hidden;
+}
+
+.hero-scene--workshop {
+  z-index: var(--z-hero-scene-workshop);
+}
+
+.hero-scene--workshop .hero-workshop-bg {
+  visibility: hidden;
+}
+
+.hero-scene--workshop.is-revealed .hero-workshop-bg {
+  visibility: visible;
+}
+
+.hero-scene--manifesto {
+  z-index: var(--z-hero-manifesto);
+}
+
+/* Couches médias de la scène 1 */
+.hero-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-media__fallback,
+.hero-video,
+.hero-overlay,
+.hero-workshop-bg {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform-origin: center;
+}
+
+/* Grain documentaire commun aux trois scènes */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hero-grain);
+  pointer-events: none;
+}
+
+/* Couches de contenu */
+.hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.hero-content--intro {
+  align-items: center;
+  padding-block: 0;
+}
+
+.hero-content--intro .container {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* Mobile : composition centrée horizontalement */
+.hero-content--intro .container {
+  text-align: center;
+}
+
+.hero-content--intro .container > * {
+  max-width: var(--hero-content-max-width);
+  margin-inline: auto;
+}
+
+.hero-content--manifesto {
+  align-items: center;
+  padding-block: clamp(2.5rem, 8vh, 6rem);
+}
+
+.hero-content--workshop {
+  align-items: stretch;
+  padding-block: clamp(3.5rem, 11vh, 6.5rem) clamp(3.2rem, 9vh, 5rem);
+}
+
+/* Scène 3 — contenu remonté, CTA ancré en bas */
+.hero-services {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.4rem, 4vh, 2.6rem);
+}
+
+.hero-services__cta {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.hero-services__head {
+  text-align: center;
+}
+
+.hero-services__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.8rem, 3vw, 1.3rem);
+}
+
+/* Couche décorative du fond, entre l'image et le contenu */
+.hero-workshop-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.hero-scene--workshop.is-revealed .hero-workshop-decor {
+  visibility: visible;
+}
+
+/* Scène 2 — mur d'archives : titre puis photos, 2 + 2 */
+.hero-heritage {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.2rem, 3.5vh, 2.2rem);
+}
+
+.hero-heritage__head {
+  text-align: center;
+}
+
+.hero-heritage__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.9rem, 3.5vw, 1.5rem);
+  justify-items: center;
+}
+
+/* Panneaux de transition */
+.hero-shutters {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-hero-shutters);
+  pointer-events: none;
+}
+
+.hero-shutter {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
+
+.hero-shutter--first {
+  left: 0;
+  width: 52vw; /* recouvre le second de 2vw : aucun jour possible à la jointure */
+  z-index: 1;
+  transform: translate3d(200%, 0, 0);
+}
+
+.hero-shutter--second {
+  left: 50vw;
+  width: 50vw;
+  z-index: 2;
+  transform: translate3d(100%, 0, 0);
+}
+
+/* Indicateur de progression */
+.hero-scroll-indicator {
+  position: absolute;
+  right: clamp(0.9rem, 3vw, 2rem);
+  bottom: 1.4rem;
+  z-index: var(--z-hero-indicator);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  pointer-events: none;
+}

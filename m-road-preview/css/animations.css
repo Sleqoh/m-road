@@ -1,0 +1,442 @@
+.fade-in,
+.fade-up,
+.reveal-line,
+.slow-parallax,
+.image-soft-zoom {
+  will-change: transform, opacity;
+}
+
+.fade-in {
+  opacity: 0;
+  transition: opacity var(--transition-slow);
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translate3d(0, 1.5rem, 0);
+  transition:
+    opacity var(--transition-slow),
+    transform var(--transition-slow);
+}
+
+.reveal-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms ease;
+}
+
+.slow-parallax {
+  transform: translate3d(0, 0, 0);
+  transition: transform 900ms ease-out;
+}
+
+.image-soft-zoom {
+  transform: scale(1.04);
+  transition: transform 1400ms ease-out;
+}
+
+.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.is-visible.fade-in,
+.is-visible.fade-up {
+  opacity: 1;
+}
+
+.is-visible.fade-up {
+  transform: translate3d(0, 0, 0);
+}
+
+.is-visible.reveal-line {
+  transform: scaleX(1);
+}
+
+.is-visible.image-soft-zoom {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .fade-up,
+  .reveal-line,
+  .slow-parallax,
+  .image-soft-zoom {
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Navigation — glissement de l'overlay et apparition des éléments
+--------------------------------------------------------------------------- */
+.nav-overlay {
+  transition:
+    transform 620ms var(--hero-ease),
+    visibility 0s linear 620ms;
+}
+
+.nav-overlay.is-open {
+  transition: transform 620ms var(--hero-ease);
+}
+
+/* Les éléments émergent après l'arrivée du panneau */
+.nav-overlay [data-nav-item] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 420ms var(--hero-ease),
+    transform 420ms var(--hero-ease);
+}
+
+.nav-overlay.is-open [data-nav-item] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.nav-overlay.is-open .nav-overlay__brand { transition-delay: 300ms; }
+.nav-overlay.is-open .nav-overlay__rule { transition-delay: 370ms; }
+.nav-overlay.is-open .nav-overlay__links li:nth-child(1) { transition-delay: 430ms; }
+.nav-overlay.is-open .nav-overlay__links li:nth-child(2) { transition-delay: 490ms; }
+.nav-overlay.is-open .nav-overlay__links li:nth-child(3) { transition-delay: 550ms; }
+.nav-overlay.is-open .nav-overlay__links li:nth-child(4) { transition-delay: 610ms; }
+.nav-overlay.is-open .nav-overlay__links li:nth-child(5) { transition-delay: 670ms; }
+.nav-overlay.is-open .nav-overlay__cta { transition-delay: 760ms; }
+.nav-overlay.is-open .nav-overlay__contact { transition-delay: 840ms; }
+.nav-overlay.is-open .nav-overlay__socials { transition-delay: 930ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .nav-overlay,
+  .nav-overlay.is-open,
+  .nav-overlay [data-nav-item] {
+    transition: none;
+  }
+
+  .nav-overlay.is-open [data-nav-item] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Pinned hero story — états animés
+--------------------------------------------------------------------------- */
+
+/* Entrée de la scène 1 au chargement : lente, sans rebond.
+   fill-mode "backwards" uniquement : une fois l'animation finie, les styles
+   pilotés au scroll par le JS reprennent la main. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.6rem, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-appear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-veil {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: var(--hero-overlay-opacity);
+  }
+}
+
+/* Les entrées de la scène 1 ne démarrent qu'au reveal du loader
+   (html.is-revealed) ; sans JavaScript, le contenu est simplement visible. */
+html.is-revealed .hero-scene--intro .hero-overlay {
+  animation: hero-veil 1400ms var(--hero-ease) backwards;
+}
+
+/* La bande arrive d'un seul bloc depuis la gauche, tous ses éléments
+   (surtitre, titre, filet, CTA) déjà en place dans le cartouche. */
+@keyframes hero-band-slide {
+  from {
+    transform: translate3d(-108%, 0, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html.is-revealed .hero-intro-band {
+  animation: hero-band-slide 1050ms var(--hero-ease) 300ms backwards;
+}
+
+html.is-revealed .hero-intro-frame {
+  animation: hero-appear 1600ms var(--hero-ease) 500ms backwards;
+}
+
+html.is-revealed .hero-scroll-indicator {
+  animation: hero-appear 1200ms var(--hero-ease) 1600ms backwards;
+}
+
+/* ---------------------------------------------------------------------------
+   Loader — dessin du sceau puis ouverture des volets
+--------------------------------------------------------------------------- */
+@keyframes loader-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.7rem, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes loader-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes loader-fill-line {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.loader__letter--m {
+  animation: loader-rise 700ms var(--hero-ease) 200ms backwards;
+}
+
+.loader__letter--r {
+  animation: loader-rise 700ms var(--hero-ease) 380ms backwards;
+}
+
+.loader__dot {
+  animation: hero-appear 600ms var(--hero-ease) 620ms backwards;
+}
+
+.loader__ring-outer {
+  animation: loader-draw 1100ms var(--hero-ease) 300ms forwards;
+}
+
+.loader__ring-inner {
+  animation: loader-draw 1000ms var(--hero-ease) 600ms forwards;
+}
+
+.loader__line-fill {
+  animation: loader-fill-line 1500ms var(--hero-ease) 550ms forwards;
+}
+
+.loader__label {
+  animation: hero-appear 900ms var(--hero-ease) 750ms backwards;
+}
+
+/* Sortie : le contenu s'efface, puis les volets s'ouvrent comme les
+   panneaux du hero */
+.loader__content {
+  transition: opacity 240ms var(--hero-ease);
+}
+
+.loader__half {
+  transition: transform 780ms var(--hero-ease) 220ms;
+}
+
+.loader.is-done .loader__content {
+  opacity: 0;
+}
+
+.loader.is-done .loader__half--left {
+  transform: translate3d(-101%, 0, 0);
+}
+
+.loader.is-done .loader__half--right {
+  transform: translate3d(101%, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__letter--m,
+  .loader__letter--r,
+  .loader__dot,
+  .loader__ring-outer,
+  .loader__ring-inner,
+  .loader__line-fill,
+  .loader__label {
+    animation: none;
+  }
+
+  .loader__ring-outer,
+  .loader__ring-inner {
+    stroke-dashoffset: 0;
+  }
+
+  .loader__line-fill {
+    transform: scaleX(1);
+  }
+
+  .loader__content,
+  .loader__half {
+    transition: none;
+  }
+}
+
+/* États de départ des éléments pilotés au scroll */
+[data-hero-manifesto] {
+  opacity: 1;
+  visibility: hidden;
+}
+
+[data-hero-workshop] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+/* Les plaques de prestations sont des boutons : tant qu'elles sont
+   invisibles, elles doivent aussi sortir du parcours clavier. */
+[data-hero-workshop] {
+  visibility: hidden;
+}
+
+.hero-heritage__rule[data-hero-manifesto] {
+  transform: scaleX(0);
+}
+
+.hero-photo-card[data-hero-manifesto],
+.hero-photo-card__tape,
+.hero-heritage__head [data-hero-manifesto] {
+  will-change: transform, clip-path;
+}
+
+.hero-photo-card__tape {
+  opacity: 1;
+  visibility: hidden;
+  transform-origin: center center;
+}
+
+.hero-content--manifesto-source {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-content--manifesto-source [data-hero-manifesto] {
+  visibility: visible;
+}
+
+.hero-content--manifesto-clone {
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-content--manifesto-clone--left .hero-heritage__head {
+  clip-path: inset(0 50% 0 0);
+}
+
+.hero-content--manifesto-clone--right .hero-heritage__head {
+  clip-path: inset(0 0 0 50%);
+}
+
+.hero-manifesto-panel-opposite {
+  visibility: hidden !important;
+}
+
+/* Les surfaces en mouvement, avec un will-change limité à ces couches */
+.hero-shutter,
+.hero-video,
+.hero-workshop-bg {
+  will-change: transform;
+}
+
+/* ---------------------------------------------------------------------------
+   Mode réduit : les trois scènes deviennent trois blocs successifs lisibles,
+   sans panneaux, sans pin et sans animation.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html.is-revealed .hero-scene--intro .hero-overlay,
+  html.is-revealed .hero-intro-band,
+  html.is-revealed .hero-intro-frame,
+  html.is-revealed .hero-scroll-indicator {
+    animation: none;
+  }
+
+  .hero-shutter,
+  .hero-video,
+  .hero-workshop-bg {
+    will-change: auto;
+  }
+}
+
+.hero-story--static {
+  height: auto;
+}
+
+.hero-story--static .hero-story__sticky {
+  position: static;
+  height: auto;
+  overflow: visible;
+}
+
+.hero-story--static .hero-scene {
+  position: relative;
+  inset: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  pointer-events: auto;
+}
+
+/* Les contenus reprennent le flux normal pour ne jamais être tronqués */
+.hero-story--static .hero-content {
+  position: static;
+}
+
+.hero-story--static .hero-scene--intro.is-covered .hero-media,
+.hero-story--static .hero-scene--workshop .hero-workshop-bg,
+.hero-story--static .hero-scene--workshop .hero-workshop-decor,
+.hero-story--static [data-hero-workshop] {
+  visibility: visible;
+}
+
+.hero-story--static .hero-shutters,
+.hero-story--static .hero-scroll-indicator,
+.hero-story--static .hero-grain {
+  display: none;
+}
+
+.hero-story--static [data-hero-manifesto],
+.hero-story--static [data-hero-workshop] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.hero-story--static .hero-photo-card__tape {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* La scène 2 récupère la matière des panneaux comme fond fixe */
+.hero-story--static .hero-scene--manifesto {
+  background:
+    repeating-linear-gradient(90deg, rgba(232, 226, 216, 0.014) 0, rgba(232, 226, 216, 0.014) 1px, transparent 1px, transparent 7px),
+    radial-gradient(110% 80% at 70% 74%, rgba(75, 55, 42, 0.26), transparent 60%),
+    var(--color-anthracite);
+}
